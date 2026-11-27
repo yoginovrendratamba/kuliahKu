@@ -25,3 +25,9 @@ function agendaForm(a=null){modal(a?'Ubah agenda':'Tambah agenda',d=>{if(!d.titl
 function account(){modal('Akun mahasiswa — demo',d=>{if(!d.name.trim())return false;state.name=d.name.trim();state.semester=Number(d.semester);toast('Profil demo disimpan.')},'Masuk mode demo');$('fields').append(el('p','notice','Simulasi akun Portal UNSAM. Tidak terhubung ke portal resmi dan tidak meminta NIM atau kata sandi.'));field('name','Nama panggilan','text',state.name);field('semester','Semester','',String(state.semester),Array.from({length:8},(_,i)=>[String(i+1),'Semester '+(i+1)]))}
 function remove(key,id){modal('Hapus data?',()=>{state[key]=state[key].filter(x=>x.id!==id);toast('Data dihapus.')},'Hapus');$('fields').append(el('p','','Data ini akan dihapus dari perangkat.'))}
 render();let notified=new Set();setInterval(()=>{active().forEach(t=>{if(new Date(t.due)-t.reminder*36e5<=Date.now()&&!notified.has(t.id)){notified.add(t.id);toast('Pengingat: '+t.title)}});$('bell-count').textContent=active().filter(t=>new Date(t.due)-t.reminder*36e5<=Date.now()).length||''},60000);
+
+setInterval(() => {
+    if (page === 'home' && !$('dialog').open) {
+        render();
+    }
+}, 60000);
